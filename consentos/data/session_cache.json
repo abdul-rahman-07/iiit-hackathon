@@ -1,0 +1,963 @@
+{
+  "user_402": {
+    "cached_email": "sunita.rao@gmail.com",
+    "cached_phone": "9845012310",
+    "cached_recommendations": [
+      "Mysore Crepe Silk Evening Gown",
+      "Chanderi Handloom Festive Kurta"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_301": {
+    "cached_email": "aarav.sharma301@example.in",
+    "cached_phone": "9812383619",
+    "cached_recommendations": [
+      "Banarasi Silk Dupatta"
+    ],
+    "cached_at": "2026-12-09T22:11:05.359Z"
+  },
+  "user_302": {
+    "cached_email": "ananya.nair302@example.in",
+    "cached_phone": "9812391538",
+    "cached_recommendations": [
+      "Handloom Linen Kurta Set"
+    ],
+    "cached_at": "2026-12-09T22:11:05.359Z"
+  },
+  "user_303": {
+    "cached_email": "rohan.iyer303@example.in",
+    "cached_phone": "9812399457",
+    "cached_recommendations": [
+      "Kalamkari Cotton Dress"
+    ],
+    "cached_at": "2026-12-09T22:11:05.359Z"
+  },
+  "user_304": {
+    "cached_email": "priya.verma304@example.in",
+    "cached_phone": "9812407376",
+    "cached_recommendations": [
+      "Block-Print Festive Tunic"
+    ],
+    "cached_at": "2026-12-09T22:11:05.359Z"
+  },
+  "user_305": {
+    "cached_email": "vikram.shetty305@example.in",
+    "cached_phone": "9812415295",
+    "cached_recommendations": [
+      "Chanderi Festive Anarkali"
+    ],
+    "cached_at": "2026-12-09T22:11:05.359Z"
+  },
+  "user_306": {
+    "cached_email": "kavya.malhotra306@example.in",
+    "cached_phone": "9812423214",
+    "cached_recommendations": [
+      "Banarasi Silk Dupatta"
+    ],
+    "cached_at": "2026-12-09T22:11:05.359Z"
+  },
+  "user_307": {
+    "cached_email": "siddharth.kulkarni307@example.in",
+    "cached_phone": "9812431133",
+    "cached_recommendations": [
+      "Handloom Linen Kurta Set"
+    ],
+    "cached_at": "2026-12-09T22:11:05.359Z"
+  },
+  "user_308": {
+    "cached_email": "meera.deshmukh308@example.in",
+    "cached_phone": "9812439052",
+    "cached_recommendations": [
+      "Kalamkari Cotton Dress"
+    ],
+    "cached_at": "2026-12-09T22:11:05.359Z"
+  },
+  "user_309": {
+    "cached_email": "arjun.joshi309@example.in",
+    "cached_phone": "9812446971",
+    "cached_recommendations": [
+      "Block-Print Festive Tunic"
+    ],
+    "cached_at": "2026-12-09T22:11:05.359Z"
+  },
+  "user_310": {
+    "cached_email": "divya.hegde310@example.in",
+    "cached_phone": "9812454890",
+    "cached_recommendations": [
+      "Chanderi Festive Anarkali"
+    ],
+    "cached_at": "2026-12-09T22:11:05.359Z"
+  },
+  "user_311": {
+    "cached_email": "karthik.kapoor311@example.in",
+    "cached_phone": "9812462809",
+    "cached_recommendations": [
+      "Banarasi Silk Dupatta"
+    ],
+    "cached_at": "2026-12-09T22:11:05.359Z"
+  },
+  "user_312": {
+    "cached_email": "neha.patel312@example.in",
+    "cached_phone": "9812470728",
+    "cached_recommendations": [
+      "Handloom Linen Kurta Set"
+    ],
+    "cached_at": "2026-12-09T22:11:05.359Z"
+  },
+  "user_313": {
+    "cached_email": "aditya.reddy313@example.in",
+    "cached_phone": "9812478647",
+    "cached_recommendations": [
+      "Kalamkari Cotton Dress"
+    ],
+    "cached_at": "2026-12-09T22:11:05.359Z"
+  },
+  "user_314": {
+    "cached_email": "pooja.menon314@example.in",
+    "cached_phone": "9812486566",
+    "cached_recommendations": [
+      "Block-Print Festive Tunic"
+    ],
+    "cached_at": "2026-12-09T22:11:05.359Z"
+  },
+  "user_315": {
+    "cached_email": "nikhil.bhat315@example.in",
+    "cached_phone": "9812494485",
+    "cached_recommendations": [
+      "Chanderi Festive Anarkali"
+    ],
+    "cached_at": "2026-12-09T22:11:05.359Z"
+  },
+  "user_316": {
+    "cached_email": "shreya.gowda316@example.in",
+    "cached_phone": "9812502404",
+    "cached_recommendations": [
+      "Banarasi Silk Dupatta"
+    ],
+    "cached_at": "2026-12-09T22:11:05.359Z"
+  },
+  "user_317": {
+    "cached_email": "rahul.sharma317@example.in",
+    "cached_phone": "9812510323",
+    "cached_recommendations": [
+      "Handloom Linen Kurta Set"
+    ],
+    "cached_at": "2026-12-09T22:11:05.359Z"
+  },
+  "user_318": {
+    "cached_email": "sneha.nair318@example.in",
+    "cached_phone": "9812518242",
+    "cached_recommendations": [
+      "Kalamkari Cotton Dress"
+    ],
+    "cached_at": "2026-12-09T22:11:05.359Z"
+  },
+  "user_319": {
+    "cached_email": "varun.iyer319@example.in",
+    "cached_phone": "9812526161",
+    "cached_recommendations": [
+      "Block-Print Festive Tunic"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_320": {
+    "cached_email": "lakshmi.verma320@example.in",
+    "cached_phone": "9812534080",
+    "cached_recommendations": [
+      "Chanderi Festive Anarkali"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_321": {
+    "cached_email": "pranav.shetty321@example.in",
+    "cached_phone": "9812541999",
+    "cached_recommendations": [
+      "Banarasi Silk Dupatta"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_322": {
+    "cached_email": "deepika.malhotra322@example.in",
+    "cached_phone": "9812549918",
+    "cached_recommendations": [
+      "Handloom Linen Kurta Set"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_323": {
+    "cached_email": "harish.kulkarni323@example.in",
+    "cached_phone": "9812557837",
+    "cached_recommendations": [
+      "Kalamkari Cotton Dress"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_324": {
+    "cached_email": "nandini.deshmukh324@example.in",
+    "cached_phone": "9812565756",
+    "cached_recommendations": [
+      "Block-Print Festive Tunic"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_325": {
+    "cached_email": "aarav.joshi325@example.in",
+    "cached_phone": "9812573675",
+    "cached_recommendations": [
+      "Chanderi Festive Anarkali"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_326": {
+    "cached_email": "ananya.hegde326@example.in",
+    "cached_phone": "9812581594",
+    "cached_recommendations": [
+      "Banarasi Silk Dupatta"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_327": {
+    "cached_email": "rohan.kapoor327@example.in",
+    "cached_phone": "9812589513",
+    "cached_recommendations": [
+      "Handloom Linen Kurta Set"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_328": {
+    "cached_email": "priya.patel328@example.in",
+    "cached_phone": "9812597432",
+    "cached_recommendations": [
+      "Kalamkari Cotton Dress"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_329": {
+    "cached_email": "vikram.reddy329@example.in",
+    "cached_phone": "9812605351",
+    "cached_recommendations": [
+      "Block-Print Festive Tunic"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_330": {
+    "cached_email": "kavya.menon330@example.in",
+    "cached_phone": "9812613270",
+    "cached_recommendations": [
+      "Chanderi Festive Anarkali"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_331": {
+    "cached_email": "siddharth.bhat331@example.in",
+    "cached_phone": "9812621189",
+    "cached_recommendations": [
+      "Banarasi Silk Dupatta"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_332": {
+    "cached_email": "meera.gowda332@example.in",
+    "cached_phone": "9812629108",
+    "cached_recommendations": [
+      "Handloom Linen Kurta Set"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_333": {
+    "cached_email": "arjun.sharma333@example.in",
+    "cached_phone": "9812637027",
+    "cached_recommendations": [
+      "Kalamkari Cotton Dress"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_334": {
+    "cached_email": "divya.nair334@example.in",
+    "cached_phone": "9812644946",
+    "cached_recommendations": [
+      "Block-Print Festive Tunic"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_335": {
+    "cached_email": "karthik.iyer335@example.in",
+    "cached_phone": "9812652865",
+    "cached_recommendations": [
+      "Chanderi Festive Anarkali"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_336": {
+    "cached_email": "neha.verma336@example.in",
+    "cached_phone": "9812660784",
+    "cached_recommendations": [
+      "Banarasi Silk Dupatta"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_337": {
+    "cached_email": "aditya.shetty337@example.in",
+    "cached_phone": "9812668703",
+    "cached_recommendations": [
+      "Handloom Linen Kurta Set"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_338": {
+    "cached_email": "pooja.malhotra338@example.in",
+    "cached_phone": "9812676622",
+    "cached_recommendations": [
+      "Kalamkari Cotton Dress"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_339": {
+    "cached_email": "nikhil.kulkarni339@example.in",
+    "cached_phone": "9812684541",
+    "cached_recommendations": [
+      "Block-Print Festive Tunic"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_340": {
+    "cached_email": "shreya.deshmukh340@example.in",
+    "cached_phone": "9812692460",
+    "cached_recommendations": [
+      "Chanderi Festive Anarkali"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_341": {
+    "cached_email": "rahul.joshi341@example.in",
+    "cached_phone": "9812700379",
+    "cached_recommendations": [
+      "Banarasi Silk Dupatta"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_342": {
+    "cached_email": "sneha.hegde342@example.in",
+    "cached_phone": "9812708298",
+    "cached_recommendations": [
+      "Handloom Linen Kurta Set"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_343": {
+    "cached_email": "varun.kapoor343@example.in",
+    "cached_phone": "9812716217",
+    "cached_recommendations": [
+      "Kalamkari Cotton Dress"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_344": {
+    "cached_email": "lakshmi.patel344@example.in",
+    "cached_phone": "9812724136",
+    "cached_recommendations": [
+      "Block-Print Festive Tunic"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_345": {
+    "cached_email": "pranav.reddy345@example.in",
+    "cached_phone": "9812732055",
+    "cached_recommendations": [
+      "Chanderi Festive Anarkali"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_346": {
+    "cached_email": "deepika.menon346@example.in",
+    "cached_phone": "9812739974",
+    "cached_recommendations": [
+      "Banarasi Silk Dupatta"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_347": {
+    "cached_email": "harish.bhat347@example.in",
+    "cached_phone": "9812747893",
+    "cached_recommendations": [
+      "Handloom Linen Kurta Set"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_348": {
+    "cached_email": "nandini.gowda348@example.in",
+    "cached_phone": "9812755812",
+    "cached_recommendations": [
+      "Kalamkari Cotton Dress"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_349": {
+    "cached_email": "aarav.sharma349@example.in",
+    "cached_phone": "9812763731",
+    "cached_recommendations": [
+      "Block-Print Festive Tunic"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_350": {
+    "cached_email": "ananya.nair350@example.in",
+    "cached_phone": "9812771650",
+    "cached_recommendations": [
+      "Chanderi Festive Anarkali"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_351": {
+    "cached_email": "rohan.iyer351@example.in",
+    "cached_phone": "9812779569",
+    "cached_recommendations": [
+      "Banarasi Silk Dupatta"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_352": {
+    "cached_email": "priya.verma352@example.in",
+    "cached_phone": "9812787488",
+    "cached_recommendations": [
+      "Handloom Linen Kurta Set"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_353": {
+    "cached_email": "vikram.shetty353@example.in",
+    "cached_phone": "9812795407",
+    "cached_recommendations": [
+      "Kalamkari Cotton Dress"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_354": {
+    "cached_email": "kavya.malhotra354@example.in",
+    "cached_phone": "9812803326",
+    "cached_recommendations": [
+      "Block-Print Festive Tunic"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_355": {
+    "cached_email": "siddharth.kulkarni355@example.in",
+    "cached_phone": "9812811245",
+    "cached_recommendations": [
+      "Chanderi Festive Anarkali"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_356": {
+    "cached_email": "meera.deshmukh356@example.in",
+    "cached_phone": "9812819164",
+    "cached_recommendations": [
+      "Banarasi Silk Dupatta"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_357": {
+    "cached_email": "arjun.joshi357@example.in",
+    "cached_phone": "9812827083",
+    "cached_recommendations": [
+      "Handloom Linen Kurta Set"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_358": {
+    "cached_email": "divya.hegde358@example.in",
+    "cached_phone": "9812835002",
+    "cached_recommendations": [
+      "Kalamkari Cotton Dress"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_359": {
+    "cached_email": "karthik.kapoor359@example.in",
+    "cached_phone": "9812842921",
+    "cached_recommendations": [
+      "Block-Print Festive Tunic"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_360": {
+    "cached_email": "neha.patel360@example.in",
+    "cached_phone": "9812850840",
+    "cached_recommendations": [
+      "Chanderi Festive Anarkali"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_361": {
+    "cached_email": "aditya.reddy361@example.in",
+    "cached_phone": "9812858759",
+    "cached_recommendations": [
+      "Banarasi Silk Dupatta"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_362": {
+    "cached_email": "pooja.menon362@example.in",
+    "cached_phone": "9812866678",
+    "cached_recommendations": [
+      "Handloom Linen Kurta Set"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_363": {
+    "cached_email": "nikhil.bhat363@example.in",
+    "cached_phone": "9812874597",
+    "cached_recommendations": [
+      "Kalamkari Cotton Dress"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_364": {
+    "cached_email": "shreya.gowda364@example.in",
+    "cached_phone": "9812882516",
+    "cached_recommendations": [
+      "Block-Print Festive Tunic"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_365": {
+    "cached_email": "rahul.sharma365@example.in",
+    "cached_phone": "9812890435",
+    "cached_recommendations": [
+      "Chanderi Festive Anarkali"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_366": {
+    "cached_email": "sneha.nair366@example.in",
+    "cached_phone": "9812898354",
+    "cached_recommendations": [
+      "Banarasi Silk Dupatta"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_367": {
+    "cached_email": "varun.iyer367@example.in",
+    "cached_phone": "9812906273",
+    "cached_recommendations": [
+      "Handloom Linen Kurta Set"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_368": {
+    "cached_email": "lakshmi.verma368@example.in",
+    "cached_phone": "9812914192",
+    "cached_recommendations": [
+      "Kalamkari Cotton Dress"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_369": {
+    "cached_email": "pranav.shetty369@example.in",
+    "cached_phone": "9812922111",
+    "cached_recommendations": [
+      "Block-Print Festive Tunic"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_370": {
+    "cached_email": "deepika.malhotra370@example.in",
+    "cached_phone": "9812930030",
+    "cached_recommendations": [
+      "Chanderi Festive Anarkali"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_371": {
+    "cached_email": "harish.kulkarni371@example.in",
+    "cached_phone": "9812937949",
+    "cached_recommendations": [
+      "Banarasi Silk Dupatta"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_372": {
+    "cached_email": "nandini.deshmukh372@example.in",
+    "cached_phone": "9812945868",
+    "cached_recommendations": [
+      "Handloom Linen Kurta Set"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_373": {
+    "cached_email": "aarav.joshi373@example.in",
+    "cached_phone": "9812953787",
+    "cached_recommendations": [
+      "Kalamkari Cotton Dress"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_374": {
+    "cached_email": "ananya.hegde374@example.in",
+    "cached_phone": "9812961706",
+    "cached_recommendations": [
+      "Block-Print Festive Tunic"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_375": {
+    "cached_email": "rohan.kapoor375@example.in",
+    "cached_phone": "9812969625",
+    "cached_recommendations": [
+      "Chanderi Festive Anarkali"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_376": {
+    "cached_email": "priya.patel376@example.in",
+    "cached_phone": "9812977544",
+    "cached_recommendations": [
+      "Banarasi Silk Dupatta"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_377": {
+    "cached_email": "vikram.reddy377@example.in",
+    "cached_phone": "9812985463",
+    "cached_recommendations": [
+      "Handloom Linen Kurta Set"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_378": {
+    "cached_email": "kavya.menon378@example.in",
+    "cached_phone": "9812993382",
+    "cached_recommendations": [
+      "Kalamkari Cotton Dress"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_379": {
+    "cached_email": "siddharth.bhat379@example.in",
+    "cached_phone": "9813001301",
+    "cached_recommendations": [
+      "Block-Print Festive Tunic"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_380": {
+    "cached_email": "meera.gowda380@example.in",
+    "cached_phone": "9813009220",
+    "cached_recommendations": [
+      "Chanderi Festive Anarkali"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_381": {
+    "cached_email": "arjun.sharma381@example.in",
+    "cached_phone": "9813017139",
+    "cached_recommendations": [
+      "Banarasi Silk Dupatta"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_382": {
+    "cached_email": "divya.nair382@example.in",
+    "cached_phone": "9813025058",
+    "cached_recommendations": [
+      "Handloom Linen Kurta Set"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_383": {
+    "cached_email": "karthik.iyer383@example.in",
+    "cached_phone": "9813032977",
+    "cached_recommendations": [
+      "Kalamkari Cotton Dress"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_384": {
+    "cached_email": "neha.verma384@example.in",
+    "cached_phone": "9813040896",
+    "cached_recommendations": [
+      "Block-Print Festive Tunic"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_385": {
+    "cached_email": "aditya.shetty385@example.in",
+    "cached_phone": "9813048815",
+    "cached_recommendations": [
+      "Chanderi Festive Anarkali"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_386": {
+    "cached_email": "pooja.malhotra386@example.in",
+    "cached_phone": "9813056734",
+    "cached_recommendations": [
+      "Banarasi Silk Dupatta"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_387": {
+    "cached_email": "nikhil.kulkarni387@example.in",
+    "cached_phone": "9813064653",
+    "cached_recommendations": [
+      "Handloom Linen Kurta Set"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_388": {
+    "cached_email": "shreya.deshmukh388@example.in",
+    "cached_phone": "9813072572",
+    "cached_recommendations": [
+      "Kalamkari Cotton Dress"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_389": {
+    "cached_email": "rahul.joshi389@example.in",
+    "cached_phone": "9813080491",
+    "cached_recommendations": [
+      "Block-Print Festive Tunic"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_390": {
+    "cached_email": "sneha.hegde390@example.in",
+    "cached_phone": "9813088410",
+    "cached_recommendations": [
+      "Chanderi Festive Anarkali"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_391": {
+    "cached_email": "varun.kapoor391@example.in",
+    "cached_phone": "9813096329",
+    "cached_recommendations": [
+      "Banarasi Silk Dupatta"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_392": {
+    "cached_email": "lakshmi.patel392@example.in",
+    "cached_phone": "9813104248",
+    "cached_recommendations": [
+      "Handloom Linen Kurta Set"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_393": {
+    "cached_email": "pranav.reddy393@example.in",
+    "cached_phone": "9813112167",
+    "cached_recommendations": [
+      "Kalamkari Cotton Dress"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_394": {
+    "cached_email": "deepika.menon394@example.in",
+    "cached_phone": "9813120086",
+    "cached_recommendations": [
+      "Block-Print Festive Tunic"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_395": {
+    "cached_email": "harish.bhat395@example.in",
+    "cached_phone": "9813128005",
+    "cached_recommendations": [
+      "Chanderi Festive Anarkali"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_396": {
+    "cached_email": "nandini.gowda396@example.in",
+    "cached_phone": "9813135924",
+    "cached_recommendations": [
+      "Banarasi Silk Dupatta"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_397": {
+    "cached_email": "aarav.sharma397@example.in",
+    "cached_phone": "9813143843",
+    "cached_recommendations": [
+      "Handloom Linen Kurta Set"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_398": {
+    "cached_email": "ananya.nair398@example.in",
+    "cached_phone": "9813151762",
+    "cached_recommendations": [
+      "Kalamkari Cotton Dress"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_399": {
+    "cached_email": "rohan.iyer399@example.in",
+    "cached_phone": "9813159681",
+    "cached_recommendations": [
+      "Block-Print Festive Tunic"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_400": {
+    "cached_email": "priya.verma400@example.in",
+    "cached_phone": "9813167600",
+    "cached_recommendations": [
+      "Chanderi Festive Anarkali"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_401": {
+    "cached_email": "vikram.shetty401@example.in",
+    "cached_phone": "9813175519",
+    "cached_recommendations": [
+      "Banarasi Silk Dupatta"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_403": {
+    "cached_email": "siddharth.kulkarni403@example.in",
+    "cached_phone": "9813191357",
+    "cached_recommendations": [
+      "Kalamkari Cotton Dress"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_404": {
+    "cached_email": "meera.deshmukh404@example.in",
+    "cached_phone": "9813199276",
+    "cached_recommendations": [
+      "Block-Print Festive Tunic"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_405": {
+    "cached_email": "aarav.rao405@example.in",
+    "cached_phone": "9813207195",
+    "cached_recommendations": [
+      "Chanderi Festive Anarkali"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_406": {
+    "cached_email": "divya.hegde406@example.in",
+    "cached_phone": "9813215114",
+    "cached_recommendations": [
+      "Banarasi Silk Dupatta"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_407": {
+    "cached_email": "karthik.kapoor407@example.in",
+    "cached_phone": "9813223033",
+    "cached_recommendations": [
+      "Handloom Linen Kurta Set"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_408": {
+    "cached_email": "neha.patel408@example.in",
+    "cached_phone": "9813230952",
+    "cached_recommendations": [
+      "Kalamkari Cotton Dress"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_409": {
+    "cached_email": "aditya.reddy409@example.in",
+    "cached_phone": "9813238871",
+    "cached_recommendations": [
+      "Block-Print Festive Tunic"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_410": {
+    "cached_email": "pooja.menon410@example.in",
+    "cached_phone": "9813246790",
+    "cached_recommendations": [
+      "Chanderi Festive Anarkali"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_411": {
+    "cached_email": "nikhil.bhat411@example.in",
+    "cached_phone": "9813254709",
+    "cached_recommendations": [
+      "Banarasi Silk Dupatta"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_412": {
+    "cached_email": "shreya.gowda412@example.in",
+    "cached_phone": "9813262628",
+    "cached_recommendations": [
+      "Handloom Linen Kurta Set"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_413": {
+    "cached_email": "rahul.sharma413@example.in",
+    "cached_phone": "9813270547",
+    "cached_recommendations": [
+      "Kalamkari Cotton Dress"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_414": {
+    "cached_email": "sneha.nair414@example.in",
+    "cached_phone": "9813278466",
+    "cached_recommendations": [
+      "Block-Print Festive Tunic"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_415": {
+    "cached_email": "varun.iyer415@example.in",
+    "cached_phone": "9813286385",
+    "cached_recommendations": [
+      "Chanderi Festive Anarkali"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_416": {
+    "cached_email": "lakshmi.verma416@example.in",
+    "cached_phone": "9813294304",
+    "cached_recommendations": [
+      "Banarasi Silk Dupatta"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_417": {
+    "cached_email": "pranav.shetty417@example.in",
+    "cached_phone": "9813302223",
+    "cached_recommendations": [
+      "Handloom Linen Kurta Set"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_418": {
+    "cached_email": "deepika.malhotra418@example.in",
+    "cached_phone": "9813310142",
+    "cached_recommendations": [
+      "Kalamkari Cotton Dress"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_419": {
+    "cached_email": "harish.kulkarni419@example.in",
+    "cached_phone": "9813318061",
+    "cached_recommendations": [
+      "Block-Print Festive Tunic"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  },
+  "user_420": {
+    "cached_email": "nandini.deshmukh420@example.in",
+    "cached_phone": "9813325980",
+    "cached_recommendations": [
+      "Chanderi Festive Anarkali"
+    ],
+    "cached_at": "2026-12-19T22:11:05.359Z"
+  }
+}

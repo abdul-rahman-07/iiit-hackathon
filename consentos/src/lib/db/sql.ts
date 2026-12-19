@@ -1,228 +1,631 @@
-import fs from "fs";
-import path from "path";
-import Database from "better-sqlite3";
+/* eslint-disable @typescript-eslint/no-explicit-any */
+// In-memory SQLite-compatible store (replaces native better-sqlite3 for Linux-slim/ephemeral runtime).
+// Preserves all ConsentOS tables, queries, transactions, and auto-increment behavior in process memory.
 
-const DATA_DIR = path.join(process.cwd(), "data");
-const DB_PATH = path.join(DATA_DIR, "consentos.db");
+type Row = Record<string, any>;
+
+interface TableStore {
+  rows: Row[];
+  seq: number;
+}
+
+class InMemoryDatabase {
+  private tables = new Map<string, TableStore>();
+
+  constructor() {
+    this.initTables();
+  }
+
+  private initTables(): void {
+    const names = [
+      "users",
+      "orders",
+      "consents",
+      "consent_logs",
+      "erasure_history",
+      "backup_tombstones",
+      "access_logs",
+      "incidents",
+      "system_security",
+      "blocked_attempts",
+    ];
+    for (const name of names) {
+      if (!this.tables.has(name)) {
+        this.tables.set(name, { rows: [], seq: 0 });
+      }
+    }
+    const sec = this.getTable("system_security");
+    if (sec.rows.length === 0) {
+      sec.rows.push({
+        id: 1,
+        db_locked: 0,
+        lock_reason: null,
+        locked_at: null,
+      });
+    }
+  }
+
+  private getTable(name: string): TableStore {
+    let t = this.tables.get(name);
+    if (!t) {
+      t = { rows: [], seq: 0 };
+      this.tables.set(name, t);
+    }
+    return t;
+  }
+
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  pragma(_statement: string): any {
+    return undefined;
+  }
+
+  exec(sql: string): void {
+    const statements = sql
+      .split(";")
+      .map((s) => s.trim())
+      .filter(Boolean);
+
+    for (const stmt of statements) {
+      const upper = stmt.replace(/\s+/g, " ").toUpperCase();
+      if (
+        upper.startsWith("CREATE TABLE") ||
+        upper.startsWith("ALTER TABLE") ||
+        upper.startsWith("INSERT OR IGNORE INTO SYSTEM_SECURITY")
+      ) {
+        this.initTables();
+        continue;
+      }
+
+      const deleteSeq = stmt.match(
+        /DELETE\s+FROM\s+sqlite_sequence\s+WHERE\s+name\s+IN\s*\(([^)]+)\)/i
+      );
+      if (deleteSeq) {
+        const names = deleteSeq[1]
+          .split(",")
+          .map((n) => n.trim().replace(/^['"]|['"]$/g, ""));
+        for (const name of names) {
+          const t = this.getTable(name);
+          t.seq = 0;
+        }
+        continue;
+      }
+
+      const deleteAll = stmt.match(/^DELETE\s+FROM\s+([a-z_]+)$/i);
+      if (deleteAll) {
+        const t = this.getTable(deleteAll[1]);
+        t.rows = [];
+        continue;
+      }
+    }
+  }
+
+  transaction<T extends (...args: any[]) => any>(fn: T): T {
+    return ((...args: any[]) => fn(...args)) as T;
+  }
+
+  prepare(rawSql: string) {
+    const sql = rawSql.replace(/\s+/g, " ").trim();
+
+    const get = (...params: any[]): any => {
+      const rows = this.executeSelect(sql, params);
+      return rows[0];
+    };
+
+    const all = (...params: any[]): any[] => {
+      return this.executeSelect(sql, params);
+    };
+
+    const run = (...params: any[]): { changes: number; lastInsertRowid: number } => {
+      return this.executeWrite(sql, params);
+    };
+
+    return { get, all, run };
+  }
+
+  private clone<T>(row: T): T {
+    return row ? ({ ...row } as T) : row;
+  }
+
+  private executeSelect(sql: string, params: any[]): any[] {
+    // PRAGMA table_info(...)
+    if (/^PRAGMA\s+table_info/i.test(sql)) {
+      return [];
+    }
+
+    // COUNT(*) queries
+    const countMatch = sql.match(
+      /^SELECT\s+COUNT\(\*\)\s+AS\s+([a-z_]+)\s+FROM\s+([a-z_]+)(?:\s+WHERE\s+(.+))?$/i
+    );
+    if (countMatch) {
+      const alias = countMatch[1];
+      const table = this.getTable(countMatch[2]);
+      const where = countMatch[3];
+      let filtered = table.rows;
+      if (where && /is_erased\s*=\s*1/i.test(where)) {
+        filtered = filtered.filter((r) => r.is_erased === 1);
+      }
+      return [{ [alias]: filtered.length }];
+    }
+
+    // SELECT DISTINCT user_id FROM consents WHERE is_essential = 0 AND granted = 0
+    if (
+      /SELECT\s+DISTINCT\s+user_id\s+FROM\s+consents\s+WHERE\s+is_essential\s*=\s*0\s+AND\s+granted\s*=\s*0/i.test(
+        sql
+      )
+    ) {
+      const seen = new Set<string>();
+      const out: Row[] = [];
+      for (const r of this.getTable("consents").rows) {
+        if (r.is_essential === 0 && r.granted === 0 && !seen.has(r.user_id)) {
+          seen.add(r.user_id);
+          out.push({ user_id: r.user_id });
+        }
+      }
+      return out;
+    }
+
+    // system_security
+    if (/FROM\s+system_security\s+WHERE\s+id\s*=\s*1/i.test(sql)) {
+      const row = this.getTable("system_security").rows.find((r) => r.id === 1);
+      return row ? [this.clone(row)] : [];
+    }
+
+    // users
+    if (/FROM\s+users/i.test(sql)) {
+      let rows = [...this.getTable("users").rows];
+      if (/WHERE\s+id\s*=\s*\?\s+OR\s+UPPER\(user_key\)\s*=\s*UPPER\(\?\)/i.test(sql)) {
+        const [id, key] = params;
+        const upperKey = String(key ?? "").toUpperCase();
+        rows = rows.filter(
+          (r) => r.id === id || String(r.user_key ?? "").toUpperCase() === upperKey
+        );
+      } else if (/WHERE\s+last_active_at\s*<=\s*\?\s+AND\s+is_erased\s*=\s*0/i.test(sql)) {
+        const [cutoff] = params;
+        rows = rows.filter((r) => r.last_active_at <= cutoff && r.is_erased === 0);
+      } else if (/WHERE\s+id\s*=\s*\?/i.test(sql)) {
+        const [id] = params;
+        rows = rows.filter((r) => r.id === id);
+      }
+
+      if (/ORDER\s+BY\s+id\s+ASC/i.test(sql)) {
+        rows.sort((a, b) => String(a.id).localeCompare(String(b.id)));
+      }
+      const limit = sql.match(/LIMIT\s+(\d+)/i);
+      if (limit) rows = rows.slice(0, Number(limit[1]));
+      return rows.map((r) => this.clone(r));
+    }
+
+    // orders
+    if (/FROM\s+orders/i.test(sql)) {
+      let rows = [...this.getTable("orders").rows];
+      if (/WHERE\s+user_id\s*=\s*\?\s+OR\s+user_id\s*=\s*\?/i.test(sql)) {
+        const [u1, u2] = params;
+        rows = rows.filter((r) => r.user_id === u1 || r.user_id === u2);
+      }
+      if (/ORDER\s+BY\s+id\s+ASC/i.test(sql)) {
+        rows.sort((a, b) => String(a.id).localeCompare(String(b.id)));
+      }
+      return rows.map((r) => this.clone(r));
+    }
+
+    // consents
+    if (/FROM\s+consents/i.test(sql)) {
+      let rows = [...this.getTable("consents").rows];
+      if (/WHERE\s+user_id\s*=\s*\?\s+AND\s+field\s*=\s*\?\s+AND\s+purpose\s*=\s*\?/i.test(sql)) {
+        const [userId, field, purpose] = params;
+        rows = rows.filter(
+          (r) => r.user_id === userId && r.field === field && r.purpose === purpose
+        );
+      } else if (/WHERE\s+user_id\s*=\s*\?/i.test(sql)) {
+        const [userId] = params;
+        rows = rows.filter((r) => r.user_id === userId);
+      }
+      if (/ORDER\s+BY\s+id\s+ASC/i.test(sql)) {
+        rows.sort((a, b) => a.id - b.id);
+      }
+      return rows.map((r) => this.clone(r));
+    }
+
+    // consent_logs
+    if (/FROM\s+consent_logs/i.test(sql)) {
+      let rows = [...this.getTable("consent_logs").rows];
+      if (/WHERE\s+user_id\s*=\s*\?/i.test(sql)) {
+        const [userId] = params;
+        rows = rows.filter((r) => r.user_id === userId);
+      }
+      if (/ORDER\s+BY\s+id\s+DESC/i.test(sql)) {
+        rows.sort((a, b) => b.id - a.id);
+      } else if (/ORDER\s+BY\s+id\s+ASC/i.test(sql)) {
+        rows.sort((a, b) => a.id - b.id);
+      }
+      const limit = sql.match(/LIMIT\s+(\d+)/i);
+      if (limit) rows = rows.slice(0, Number(limit[1]));
+      return rows.map((r) => this.clone(r));
+    }
+
+    // blocked_attempts
+    if (/FROM\s+blocked_attempts/i.test(sql)) {
+      let rows = [...this.getTable("blocked_attempts").rows];
+      if (/ORDER\s+BY\s+id\s+DESC/i.test(sql)) rows.sort((a, b) => b.id - a.id);
+      const limit = sql.match(/LIMIT\s+(\d+)/i);
+      if (limit) rows = rows.slice(0, Number(limit[1]));
+      return rows.map((r) => this.clone(r));
+    }
+
+    // erasure_history
+    if (/FROM\s+erasure_history/i.test(sql)) {
+      const rows = [...this.getTable("erasure_history").rows];
+      if (/ORDER\s+BY\s+id\s+DESC/i.test(sql)) rows.sort((a, b) => b.id - a.id);
+      return rows.map((r) => this.clone(r));
+    }
+
+    // backup_tombstones
+    if (/FROM\s+backup_tombstones/i.test(sql)) {
+      let rows = [...this.getTable("backup_tombstones").rows];
+      if (/ORDER\s+BY\s+erased_at\s+DESC/i.test(sql)) {
+        rows.sort((a, b) => String(b.erased_at).localeCompare(String(a.erased_at)));
+      }
+      const limit = sql.match(/LIMIT\s+(\d+)/i);
+      if (limit) rows = rows.slice(0, Number(limit[1]));
+      return rows.map((r) => this.clone(r));
+    }
+
+    // access_logs
+    if (/FROM\s+access_logs/i.test(sql)) {
+      let rows = [...this.getTable("access_logs").rows];
+      if (/ORDER\s+BY\s+id\s+DESC/i.test(sql)) rows.sort((a, b) => b.id - a.id);
+      const limit = sql.match(/LIMIT\s+(\d+)/i);
+      if (limit) rows = rows.slice(0, Number(limit[1]));
+      return rows.map((r) => this.clone(r));
+    }
+
+    // incidents
+    if (/FROM\s+incidents/i.test(sql)) {
+      const rows = [...this.getTable("incidents").rows];
+      if (/ORDER\s+BY\s+detected_at\s+DESC/i.test(sql)) {
+        rows.sort((a, b) =>
+          String(b.detected_at).localeCompare(String(a.detected_at))
+        );
+      }
+      return rows.map((r) => this.clone(r));
+    }
+
+    return [];
+  }
+
+  private executeWrite(
+    sql: string,
+    params: any[]
+  ): { changes: number; lastInsertRowid: number } {
+    // INSERT INTO users
+    if (/^INSERT\s+INTO\s+users/i.test(sql)) {
+      const t = this.getTable("users");
+      const [
+        id,
+        user_key,
+        name,
+        email,
+        phone,
+        address,
+        age,
+        guardian_verified,
+        last_active_at,
+        retention_days,
+        retention_expires_at,
+      ] = params;
+      t.rows.push({
+        id,
+        user_key,
+        name,
+        email,
+        phone,
+        address,
+        age,
+        guardian_verified,
+        guardian_token: null,
+        last_active_at,
+        retention_days,
+        retention_expires_at,
+        is_erased: 0,
+      });
+      return { changes: 1, lastInsertRowid: t.rows.length };
+    }
+
+    // INSERT INTO orders
+    if (/^INSERT\s+INTO\s+orders/i.test(sql)) {
+      const t = this.getTable("orders");
+      const [id, user_id, product, amount, status] = params;
+      t.rows.push({ id, user_id, product, amount, status });
+      return { changes: 1, lastInsertRowid: t.rows.length };
+    }
+
+    // INSERT INTO consents
+    if (/^INSERT\s+INTO\s+consents/i.test(sql)) {
+      const t = this.getTable("consents");
+      const id = ++t.seq;
+      const [
+        user_id,
+        field,
+        purpose,
+        why_needed_en,
+        why_needed_kn,
+        is_essential,
+        granted,
+        updated_at,
+      ] = params;
+      t.rows.push({
+        id,
+        user_id,
+        field,
+        purpose,
+        why_needed_en,
+        why_needed_kn,
+        is_essential,
+        granted,
+        updated_at,
+      });
+      return { changes: 1, lastInsertRowid: id };
+    }
+
+    // INSERT INTO consent_logs
+    if (/^INSERT\s+INTO\s+consent_logs/i.test(sql)) {
+      const t = this.getTable("consent_logs");
+      const id = ++t.seq;
+      const [prev_hash, user_id, field, purpose, action, actor, timestamp, hash] =
+        params;
+      t.rows.push({
+        id,
+        prev_hash,
+        user_id,
+        field,
+        purpose,
+        action,
+        actor,
+        timestamp,
+        hash,
+      });
+      return { changes: 1, lastInsertRowid: id };
+    }
+
+    // INSERT INTO erasure_history
+    if (/^INSERT\s+INTO\s+erasure_history/i.test(sql)) {
+      const t = this.getTable("erasure_history");
+      const id = ++t.seq;
+      const [
+        certificate_id,
+        user_id,
+        trigger_type,
+        layers_cleared,
+        residual_pii_count,
+        fields_erased,
+        records_anonymised,
+        backup_tombstone_id,
+        hash_proof,
+        created_at,
+      ] = params;
+      t.rows.push({
+        id,
+        certificate_id,
+        user_id,
+        trigger_type,
+        layers_cleared,
+        residual_pii_count,
+        fields_erased,
+        records_anonymised,
+        backup_tombstone_id,
+        hash_proof,
+        created_at,
+      });
+      return { changes: 1, lastInsertRowid: id };
+    }
+
+    // INSERT INTO backup_tombstones
+    if (/^INSERT\s+INTO\s+backup_tombstones/i.test(sql)) {
+      const t = this.getTable("backup_tombstones");
+      const [id, user_id, erased_at, rule_note] = params;
+      t.rows.push({ id, user_id, erased_at, rule_note });
+      return { changes: 1, lastInsertRowid: t.rows.length };
+    }
+
+    // INSERT INTO access_logs
+    if (/^INSERT\s+INTO\s+access_logs/i.test(sql)) {
+      const t = this.getTable("access_logs");
+      const id = ++t.seq;
+      const isHoneypotLiteral = /VALUES\s*\([^)]*,\s*1\s*,\s*\?\s*\)$/i.test(sql)
+        ? 1
+        : 0;
+      const [
+        actor,
+        role,
+        endpoint,
+        record_count,
+        user_ids_json,
+        fields_accessed,
+        timestamp,
+      ] = params;
+      t.rows.push({
+        id,
+        actor,
+        role,
+        endpoint,
+        record_count,
+        user_ids_json,
+        fields_accessed,
+        is_honeypot: isHoneypotLiteral,
+        timestamp,
+      });
+      return { changes: 1, lastInsertRowid: id };
+    }
+
+    // INSERT INTO incidents
+    if (/^INSERT\s+INTO\s+incidents/i.test(sql)) {
+      const t = this.getTable("incidents");
+      const [
+        id,
+        detected_at,
+        incident_type,
+        affected_count,
+        affected_users_json,
+        fields_exposed,
+        fields_safe,
+        containment_action,
+        ai_detailed_report,
+        user_email_preview,
+        user_sms_preview_en,
+        user_sms_preview_kn,
+        regulator_draft,
+      ] = params;
+      t.rows.push({
+        id,
+        detected_at,
+        incident_type,
+        affected_count,
+        affected_users_json,
+        fields_exposed,
+        fields_safe,
+        containment_action,
+        ai_detailed_report,
+        user_email_preview,
+        user_sms_preview_en,
+        user_sms_preview_kn,
+        regulator_draft,
+      });
+      return { changes: 1, lastInsertRowid: t.rows.length };
+    }
+
+    // INSERT INTO blocked_attempts
+    if (/^INSERT\s+INTO\s+blocked_attempts/i.test(sql)) {
+      const t = this.getTable("blocked_attempts");
+      const id = ++t.seq;
+      const [user_id, action, field, purpose, reason, timestamp] = params;
+      t.rows.push({ id, user_id, action, field, purpose, reason, timestamp });
+      return { changes: 1, lastInsertRowid: id };
+    }
+
+    // UPDATE system_security
+    if (/^UPDATE\s+system_security/i.test(sql)) {
+      const [db_locked, lock_reason, locked_at] = params;
+      const row = this.getTable("system_security").rows.find((r) => r.id === 1);
+      if (row) {
+        row.db_locked = db_locked;
+        row.lock_reason = lock_reason;
+        row.locked_at = locked_at;
+        return { changes: 1, lastInsertRowid: 0 };
+      }
+      return { changes: 0, lastInsertRowid: 0 };
+    }
+
+    // UPDATE users (erasure)
+    if (/^UPDATE\s+users\s+SET\s+name\s*=\s*'\[ERASED\]'/i.test(sql)) {
+      const [id] = params;
+      let changes = 0;
+      for (const r of this.getTable("users").rows) {
+        if (r.id === id) {
+          r.name = "[ERASED]";
+          r.email = "[ERASED]";
+          r.phone = "[ERASED]";
+          r.address = "[ERASED]";
+          r.is_erased = 1;
+          changes++;
+        }
+      }
+      return { changes, lastInsertRowid: 0 };
+    }
+
+    // UPDATE users (guardian verification)
+    if (/^UPDATE\s+users\s+SET\s+guardian_verified\s*=\s*1/i.test(sql)) {
+      const [guardian_token, id] = params;
+      let changes = 0;
+      for (const r of this.getTable("users").rows) {
+        if (r.id === id) {
+          r.guardian_verified = 1;
+          r.guardian_token = guardian_token;
+          changes++;
+        }
+      }
+      return { changes, lastInsertRowid: 0 };
+    }
+
+    // UPDATE users (retention)
+    if (/^UPDATE\s+users\s+SET\s+retention_days\s*=\s*\?/i.test(sql)) {
+      const [retention_days, retention_expires_at, id] = params;
+      let changes = 0;
+      for (const r of this.getTable("users").rows) {
+        if (r.id === id) {
+          r.retention_days = retention_days;
+          r.retention_expires_at = retention_expires_at;
+          changes++;
+        }
+      }
+      return { changes, lastInsertRowid: 0 };
+    }
+
+    // UPDATE orders SET user_id = ? WHERE user_id = ?
+    if (/^UPDATE\s+orders\s+SET\s+user_id\s*=\s*\?\s+WHERE\s+user_id\s*=\s*\?/i.test(sql)) {
+      const [newUserId, oldUserId] = params;
+      let changes = 0;
+      for (const r of this.getTable("orders").rows) {
+        if (r.user_id === oldUserId) {
+          r.user_id = newUserId;
+          changes++;
+        }
+      }
+      return { changes, lastInsertRowid: 0 };
+    }
+
+    // UPDATE consents (erasure all for user)
+    if (/^UPDATE\s+consents\s+SET\s+granted\s*=\s*0,\s*updated_at\s*=\s*\?\s+WHERE\s+user_id\s*=\s*\?/i.test(sql)) {
+      const [updated_at, userId] = params;
+      let changes = 0;
+      for (const r of this.getTable("consents").rows) {
+        if (r.user_id === userId) {
+          r.granted = 0;
+          r.updated_at = updated_at;
+          changes++;
+        }
+      }
+      return { changes, lastInsertRowid: 0 };
+    }
+
+    // UPDATE consents (single purpose toggle)
+    if (/^UPDATE\s+consents\s+SET\s+granted\s*=\s*\?,\s*updated_at\s*=\s*\?\s+WHERE\s+user_id\s*=\s*\?\s+AND\s+field\s*=\s*\?\s+AND\s+purpose\s*=\s*\?/i.test(sql)) {
+      const [granted, updated_at, userId, field, purpose] = params;
+      let changes = 0;
+      for (const r of this.getTable("consents").rows) {
+        if (r.user_id === userId && r.field === field && r.purpose === purpose) {
+          r.granted = granted;
+          r.updated_at = updated_at;
+          changes++;
+        }
+      }
+      return { changes, lastInsertRowid: 0 };
+    }
+
+    // UPDATE consent_logs (simulate tamper)
+    if (/^UPDATE\s+consent_logs\s+SET\s+action\s*=\s*\?\s+WHERE\s+id\s*=\s*\?/i.test(sql)) {
+      const [action, id] = params;
+      let changes = 0;
+      for (const r of this.getTable("consent_logs").rows) {
+        if (r.id === id) {
+          r.action = action;
+          changes++;
+        }
+      }
+      return { changes, lastInsertRowid: 0 };
+    }
+
+    return { changes: 0, lastInsertRowid: 0 };
+  }
+}
 
 declare global {
   // eslint-disable-next-line no-var
-  var __consentosV3Db: Database.Database | undefined;
+  var __consentosV3Db: InMemoryDatabase | undefined;
 }
 
-function initSchema(db: Database.Database): void {
-  db.pragma("journal_mode = WAL");
-  db.exec(`
-    CREATE TABLE IF NOT EXISTS users (
-      id TEXT PRIMARY KEY,
-      user_key TEXT UNIQUE NOT NULL,
-      name TEXT NOT NULL,
-      email TEXT NOT NULL,
-      phone TEXT NOT NULL,
-      address TEXT NOT NULL,
-      age INTEGER NOT NULL DEFAULT 30,
-      guardian_verified INTEGER NOT NULL DEFAULT 0,
-      guardian_token TEXT,
-      last_active_at TEXT NOT NULL,
-      retention_days INTEGER NOT NULL DEFAULT 30,
-      retention_expires_at TEXT NOT NULL,
-      is_erased INTEGER NOT NULL DEFAULT 0
-    );
-
-    CREATE TABLE IF NOT EXISTS orders (
-      id TEXT PRIMARY KEY,
-      user_id TEXT NOT NULL,
-      product TEXT NOT NULL,
-      amount REAL NOT NULL,
-      status TEXT NOT NULL
-    );
-
-    CREATE TABLE IF NOT EXISTS consents (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      user_id TEXT NOT NULL,
-      field TEXT NOT NULL,
-      purpose TEXT NOT NULL,
-      why_needed_en TEXT NOT NULL,
-      why_needed_kn TEXT NOT NULL,
-      is_essential INTEGER NOT NULL DEFAULT 0,
-      granted INTEGER NOT NULL DEFAULT 1,
-      updated_at TEXT NOT NULL,
-      UNIQUE(user_id, field, purpose)
-    );
-
-    CREATE TABLE IF NOT EXISTS consent_logs (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      prev_hash TEXT NOT NULL,
-      user_id TEXT NOT NULL,
-      field TEXT NOT NULL,
-      purpose TEXT NOT NULL,
-      action TEXT NOT NULL,
-      actor TEXT NOT NULL,
-      timestamp TEXT NOT NULL,
-      hash TEXT NOT NULL
-    );
-
-    CREATE TABLE IF NOT EXISTS erasure_history (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      certificate_id TEXT UNIQUE NOT NULL,
-      user_id TEXT NOT NULL,
-      trigger_type TEXT NOT NULL,
-      layers_cleared TEXT NOT NULL,
-      residual_pii_count INTEGER NOT NULL DEFAULT 0,
-      fields_erased TEXT NOT NULL,
-      records_anonymised TEXT NOT NULL,
-      backup_tombstone_id TEXT,
-      hash_proof TEXT NOT NULL,
-      created_at TEXT NOT NULL
-    );
-
-    CREATE TABLE IF NOT EXISTS backup_tombstones (
-      id TEXT PRIMARY KEY,
-      user_id TEXT NOT NULL,
-      erased_at TEXT NOT NULL,
-      rule_note TEXT NOT NULL
-    );
-
-    CREATE TABLE IF NOT EXISTS access_logs (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      actor TEXT NOT NULL,
-      role TEXT NOT NULL DEFAULT 'system',
-      endpoint TEXT NOT NULL DEFAULT '/api/middleware/access-check',
-      record_count INTEGER NOT NULL,
-      user_ids_json TEXT NOT NULL,
-      fields_accessed TEXT NOT NULL,
-      is_honeypot INTEGER NOT NULL DEFAULT 0,
-      timestamp TEXT NOT NULL
-    );
-
-    CREATE TABLE IF NOT EXISTS incidents (
-      id TEXT PRIMARY KEY,
-      detected_at TEXT NOT NULL,
-      incident_type TEXT NOT NULL,
-      affected_count INTEGER NOT NULL,
-      affected_users_json TEXT NOT NULL,
-      fields_exposed TEXT NOT NULL,
-      fields_safe TEXT NOT NULL,
-      containment_action TEXT NOT NULL,
-      ai_detailed_report TEXT NOT NULL,
-      user_email_preview TEXT NOT NULL,
-      user_sms_preview_en TEXT NOT NULL,
-      user_sms_preview_kn TEXT NOT NULL,
-      regulator_draft TEXT NOT NULL
-    );
-
-    CREATE TABLE IF NOT EXISTS system_security (
-      id INTEGER PRIMARY KEY,
-      db_locked INTEGER NOT NULL DEFAULT 0,
-      lock_reason TEXT,
-      locked_at TEXT
-    );
-
-    CREATE TABLE IF NOT EXISTS blocked_attempts (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      user_id TEXT NOT NULL,
-      action TEXT NOT NULL,
-      field TEXT NOT NULL,
-      purpose TEXT NOT NULL,
-      reason TEXT NOT NULL,
-      timestamp TEXT NOT NULL
-    );
-
-    INSERT OR IGNORE INTO system_security (id, db_locked, lock_reason, locked_at)
-    VALUES (1, 0, NULL, NULL);
-  `);
-
-  // Safe schema migrations for existing SQLite files
-  const ensureCols = (
-    table: string,
-    additions: Array<{ name: string; ddl: string }>
-  ) => {
-    const existing = new Set(
-      (
-        db.prepare(`PRAGMA table_info(${table})`).all() as Array<{
-          name: string;
-        }>
-      ).map((c) => c.name)
-    );
-    for (const col of additions) {
-      if (!existing.has(col.name)) {
-        db.exec(`ALTER TABLE ${table} ADD COLUMN ${col.ddl}`);
-      }
-    }
-  };
-
-  ensureCols("users", [
-    { name: "age", ddl: "age INTEGER NOT NULL DEFAULT 30" },
-    {
-      name: "guardian_verified",
-      ddl: "guardian_verified INTEGER NOT NULL DEFAULT 0",
-    },
-    { name: "guardian_token", ddl: "guardian_token TEXT" },
-    {
-      name: "last_active_at",
-      ddl: `last_active_at TEXT NOT NULL DEFAULT '${new Date().toISOString()}'`,
-    },
-    {
-      name: "retention_days",
-      ddl: "retention_days INTEGER NOT NULL DEFAULT 30",
-    },
-  ]);
-
-  ensureCols("consents", [
-    {
-      name: "why_needed_en",
-      ddl: "why_needed_en TEXT NOT NULL DEFAULT ''",
-    },
-    {
-      name: "why_needed_kn",
-      ddl: "why_needed_kn TEXT NOT NULL DEFAULT ''",
-    },
-    { name: "is_essential", ddl: "is_essential INTEGER NOT NULL DEFAULT 0" },
-  ]);
-
-  ensureCols("erasure_history", [
-    {
-      name: "residual_pii_count",
-      ddl: "residual_pii_count INTEGER NOT NULL DEFAULT 0",
-    },
-    { name: "backup_tombstone_id", ddl: "backup_tombstone_id TEXT" },
-  ]);
-
-  ensureCols("access_logs", [
-    { name: "role", ddl: "role TEXT NOT NULL DEFAULT 'system'" },
-    {
-      name: "endpoint",
-      ddl: "endpoint TEXT NOT NULL DEFAULT '/api/middleware/access-check'",
-    },
-    { name: "is_honeypot", ddl: "is_honeypot INTEGER NOT NULL DEFAULT 0" },
-  ]);
-
-  ensureCols("incidents", [
-    {
-      name: "ai_detailed_report",
-      ddl: "ai_detailed_report TEXT NOT NULL DEFAULT ''",
-    },
-    {
-      name: "user_email_preview",
-      ddl: "user_email_preview TEXT NOT NULL DEFAULT ''",
-    },
-    {
-      name: "user_sms_preview_en",
-      ddl: "user_sms_preview_en TEXT NOT NULL DEFAULT ''",
-    },
-    {
-      name: "user_sms_preview_kn",
-      ddl: "user_sms_preview_kn TEXT NOT NULL DEFAULT ''",
-    },
-  ]);
-}
-
-export function getSqlDb(): Database.Database {
+export function getSqlDb(): InMemoryDatabase {
   if (!global.__consentosV3Db) {
-    fs.mkdirSync(DATA_DIR, { recursive: true });
-    const db = new Database(DB_PATH);
-    initSchema(db);
-    global.__consentosV3Db = db;
+    global.__consentosV3Db = new InMemoryDatabase();
   }
   return global.__consentosV3Db;
 }

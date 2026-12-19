@@ -1,0 +1,16 @@
+{
+  "name": "consentos-workspace",
+  "private": true,
+  "workspaces": [
+    "consentos"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=consentos",
+    "build": "npm run build --workspace=consentos",
+    "start": "npm run start --workspace=consentos",
+    "lint": "npm run lint --workspace=consentos"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.1"
+  }
+}
