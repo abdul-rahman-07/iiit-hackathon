@@ -5,6 +5,8 @@ import {
   AlertOctagon,
   AlertTriangle,
   CheckCircle2,
+  LogIn,
+  LogOut,
   Menu,
   RefreshCw,
   ShieldCheck,
@@ -19,6 +21,7 @@ import {
   SANDBOX_OTP_CODE,
 } from "@/lib/constants";
 import { SidebarNav } from "@/components/SidebarNav";
+import { AuthModal, AuthUser } from "@/components/AuthModal";
 import {
   ActionLog,
   AppState,
@@ -70,6 +73,11 @@ export default function ConsentOSPage() {
   const [rawStorage, setRawStorage] = useState<Record<string, unknown> | null>(
     null
   );
+
+  // Supabase Auth session kept strictly in React memory (not localStorage/sessionStorage).
+  const [authModalOpen, setAuthModalOpen] = useState(false);
+  const [authUser, setAuthUser] = useState<AuthUser | null>(null);
+  const [authToken, setAuthToken] = useState<string | null>(null);
 
   // Close drawer by default on narrow mobile screens
   useEffect(() => {
@@ -477,6 +485,21 @@ export default function ConsentOSPage() {
     setActiveQuery(userId);
   };
 
+  const handleSignOut = async () => {
+    const token = authToken;
+    setAuthUser(null);
+    setAuthToken(null);
+    try {
+      await fetch("/api/auth/signout", {
+        method: "POST",
+        headers: token ? { Authorization: `Bearer ${token}` } : {},
+      });
+    } catch {
+      // Session state is already cleared from memory.
+    }
+    setToast({ type: "ok", text: "Signed out." });
+  };
+
   const displayEmail = state
     ? maskPii
       ? state.user.masked_email
@@ -519,17 +542,44 @@ export default function ConsentOSPage() {
           </span>
         </div>
 
-        <button
-          type="button"
-          onClick={handleReset}
-          disabled={busy !== null}
-          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-xs transition-colors whitespace-nowrap shrink-0 disabled:opacity-60"
-        >
-          <RefreshCw
-            className={`w-3.5 h-3.5 ${busy === "reset" ? "animate-spin" : ""}`}
-          />
-          Reset Seed Data
-        </button>
+        <div className="flex items-center gap-2 shrink-0">
+          {authUser ? (
+            <div className="flex items-center gap-2">
+              <span className="hidden md:inline text-xs font-mono text-slate-300 max-w-[180px] truncate">
+                {authUser.email}
+              </span>
+              <button
+                type="button"
+                onClick={() => void handleSignOut()}
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-700 bg-slate-900 hover:bg-slate-800 text-slate-200 font-medium text-xs transition-colors whitespace-nowrap shrink-0"
+              >
+                <LogOut className="w-3.5 h-3.5" />
+                Sign Out
+              </button>
+            </div>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setAuthModalOpen(true)}
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-700 bg-slate-900 hover:bg-slate-800 text-slate-200 font-medium text-xs transition-colors whitespace-nowrap shrink-0"
+            >
+              <LogIn className="w-3.5 h-3.5" />
+              Sign In
+            </button>
+          )}
+
+          <button
+            type="button"
+            onClick={handleReset}
+            disabled={busy !== null}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-xs transition-colors whitespace-nowrap shrink-0 disabled:opacity-60"
+          >
+            <RefreshCw
+              className={`w-3.5 h-3.5 ${busy === "reset" ? "animate-spin" : ""}`}
+            />
+            Reset Seed Data
+          </button>
+        </div>
       </header>
 
       {/* Workspace Body: Collapsible Side Menu + Dedicated View Canvas */}
@@ -827,6 +877,16 @@ export default function ConsentOSPage() {
           </div>
         </div>
       )}
+      {/* Supabase Auth Sign In / Create Account Modal */}
+      <AuthModal
+        open={authModalOpen}
+        onClose={() => setAuthModalOpen(false)}
+        onAuthenticated={(user, token) => {
+          setAuthUser(user);
+          setAuthToken(token);
+          setToast({ type: "ok", text: `Signed in as ${user.email}.` });
+        }}
+      />
     </div>
   );
 }
